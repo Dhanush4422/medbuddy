@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-instrument: 'Instrument Sans', system-ui, sans-serif;
+  --navy-900: #08111e;
+  --cream-100: #fdf9f0;
+  --sage-500: #5fa382;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream-100);
+  color: var(--navy-900);
+  font-family: var(--font-instrument);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #faf3e0; }
+::-webkit-scrollbar-thumb { background: #c7d7b0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5fa382; }
+
+/* Selection */
+::selection { background: #5fa382; color: white; }
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid #5fa382;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Page grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* Pill badge */
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Check animation for SVG */
+.check-path {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+}
+.is-taken .check-path {
+  animation: checkDraw 0.4s ease 0.1s forwards;
+}
+
+@keyframes checkDraw {
+  to { stroke-dashoffset: 0; }
+}
